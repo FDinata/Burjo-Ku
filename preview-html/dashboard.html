@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Burjo-Ku</title>
+<link rel="stylesheet" href="assets/css/burjo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo"><img src="assets/img/logo.png" alt="Burjo-Ku"></div>
+      <div>
+        <div class="header-title">Burjo-Ku</div>
+        <div class="header-sub">Sistem Manajemen Menu &amp; Kasir</div>
+      </div>
+    </div>
+    <div class="header-right" id="header-stats"></div>
+  </header>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="nav-btn active"><span>📊</span> Dashboard</a>
+    <a href="menu.html" class="nav-btn"><span>🍲</span> Kelola Menu</a>
+    <a href="kasir.html" class="nav-btn"><span>🧾</span> Kasir</a>
+    <a href="riwayat.html" class="nav-btn"><span>🕒</span> Riwayat</a>
+  </nav>
+
+  <main class="content">
+    <div class="section-title">Ringkasan Hari Ini</div>
+    <div class="summary-grid" id="dash-summary-today"></div>
+
+    <div class="dash-grid-2">
+      <div>
+        <div class="section-title">Komposisi Kategori Menu</div>
+        <div id="dash-kategori" class="list-view"></div>
+      </div>
+      <div>
+        <div class="section-title">Menu Terlaris</div>
+        <div id="dash-terlaris" class="list-view"></div>
+      </div>
+    </div>
+
+    <div class="section-title" id="dash-lowstock-title">⚠️ Perhatian — Stok Menipis</div>
+    <div id="dash-lowstock" class="list-view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>window.BASE_URL = '.';</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/burjo.js"></script>
+<script src="assets/js/dashboard-page.js"></script>
+</body>
+</html>

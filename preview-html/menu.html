@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Menu - Burjo-Ku</title>
+<link rel="stylesheet" href="assets/css/burjo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo"><img src="assets/img/logo.png" alt="Burjo-Ku"></div>
+      <div>
+        <div class="header-title">Burjo-Ku</div>
+        <div class="header-sub">Sistem Manajemen Menu &amp; Kasir</div>
+      </div>
+    </div>
+    <div class="header-right" id="header-stats"></div>
+  </header>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="nav-btn"><span>📊</span> Dashboard</a>
+    <a href="menu.html" class="nav-btn active"><span>🍲</span> Kelola Menu</a>
+    <a href="kasir.html" class="nav-btn"><span>🧾</span> Kasir</a>
+    <a href="riwayat.html" class="nav-btn"><span>🕒</span> Riwayat</a>
+  </nav>
+
+  <main class="content">
+    <div class="toolbar">
+      <div class="search-box">
+        <span>🔎</span>
+        <input type="text" id="search-input" placeholder="Cari menu...">
+      </div>
+      <select class="filter-sel" id="filter-kategori">
+        <option value="semua">Semua Kategori</option>
+        <option value="makanan">Makanan</option>
+        <option value="minuman">Minuman</option>
+        <option value="snack">Snack</option>
+      </select>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="grid" id="btn-view-grid">▦</button>
+        <button class="view-btn" data-view="list" id="btn-view-list">☰</button>
+      </div>
+      <button class="btn-primary" id="btn-tambah-menu">+ Tambah Menu</button>
+    </div>
+
+    <div id="menu-container"></div>
+
+    <div class="modal-overlay" id="modal-menu" style="display:none">
+      <div class="modal">
+        <div class="modal-title">
+          <span id="modal-title-text">Tambah Menu Baru</span>
+          <button class="btn-close" id="btn-close-modal">&times;</button>
+        </div>
+        <form id="form-menu">
+          <input type="hidden" id="f-id">
+          <div class="form-group">
+            <label class="form-label">Nama Menu</label>
+            <input type="text" class="form-input" id="f-nama" placeholder="cth. Bubur Kacang Hijau" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select class="form-select" id="f-kategori">
+                <option value="makanan">Makanan</option>
+                <option value="minuman">Minuman</option>
+                <option value="snack">Snack</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Harga (Rp)</label>
+              <input type="number" class="form-input" id="f-harga" placeholder="5000" required min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Stok Tersedia</label>
+              <input type="number" class="form-input" id="f-stok" placeholder="50" required min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Satuan</label>
+              <select class="form-select" id="f-satuan">
+                <option value="porsi">Porsi</option>
+                <option value="gelas">Gelas</option>
+                <option value="bungkus">Bungkus</option>
+                <option value="buah">Buah</option>
+                <option value="pcs">Pcs</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi (opsional)</label>
+            <input type="text" class="form-input" id="f-deskripsi" placeholder="cth. Manis, hangat, cocok untuk sarapan">
+          </div>
+          <div class="form-group">
+            <label class="form-label">URL Foto (opsional)</label>
+            <input type="text" class="form-input" id="f-gambar" placeholder="cth. assets/img/nama-foto.jpg atau link https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ikon Menu (dipakai jika tanpa foto)</label>
+            <div class="emoji-picker" id="emoji-picker"></div>
+          </div>
+          <div class="form-group form-check">
+            <input type="checkbox" id="f-tersedia" checked>
+            <label for="f-tersedia">Tersedia untuk dijual</label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="btn-batal-modal">Batal</button>
+            <button type="submit" class="btn-primary">💾 Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>window.BASE_URL = '.';</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/burjo.js"></script>
+<script src="assets/js/menu-page.js"></script>
+</body>
+</html>
